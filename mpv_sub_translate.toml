@@ -1,0 +1,40 @@
+# Configuration for mpv-sub-translate
+# Copy to: ~/.config/mpv/script-opts/mpv_sub_translate.toml
+
+# Command to spawn any ACP-compatible CLI agent (required, supports quotes)
+acp_cmd = ""
+
+# Optional model ID to select in the ACP session
+model = ""
+
+# Target language (e.g. "en", "es", "fr", "pt", "ja", "de")
+target_lang = "en"
+
+# Translation prompt (supports {target_lang} placeholder).
+# Technical output format rules ([ID] format, <T0> placeholders, \N) are appended automatically.
+prompt = """
+You are a professional subtitle translator. Translate all subtitle lines sent in this conversation into {target_lang}.
+Keep translations natural, concise, and faithful to the tone and character pronouns/gender across the whole conversation.
+Do NOT translate proper nouns unless they have a standard translation in the target language.
+"""
+
+# First batch is smaller so translated subtitles appear within seconds
+first_batch_size = 15
+
+# Subsequent batch size
+batch_size = 35
+
+# Automatically start translating when opening a video with subtitles
+auto_start = true
+
+# Pause playback while waiting for the first translated batch, then auto-resume
+pause_until_ready = true
+
+# Show automatic OSD notifications during translation
+show_osd = true
+
+# Optional custom cache directory (defaults to $XDG_CACHE_HOME/mpv-sub-translate)
+# cache_dir = "/custom/path"
+
+# Path or binary name for ffmpeg (only used for embedded subtitles)
+ffmpeg_bin = "ffmpeg"
